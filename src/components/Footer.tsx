@@ -9,11 +9,11 @@ export default function Footer() {
           {/* Logo & Tagline */}
           <div>
             <div className="footer-mark">
-              KANSAARA <span>Artisans</span>
+              KANSAARA
             </div>
             <p className="footer-tagline">
-              Preserving the UNESCO-recognized heritage of Indian metal smiths. 
-              Every vessel is meticulously hand-hammered to bring traditional 
+              Preserving the UNESCO-recognized heritage of Indian metalcraft.
+              Every vessel is meticulously hand-hammered to bring traditional
               wellness and timeless beauty to your dining space.
             </p>
           </div>
@@ -24,8 +24,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/">Home</Link></li>
               <li><Link href="/about">Our Legacy</Link></li>
-              <li><Link href="/products">Shop Products</Link></li>
-              <li><Link href="/team">Master Artisans</Link></li>
+              <li><Link href="/products">The Collection</Link></li>
               <li><Link href="/contact">Inquiries & Contact</Link></li>
             </ul>
           </div>
@@ -38,7 +37,7 @@ export default function Footer() {
               <li><Link href="/products?category=copper">Hammered Copper</Link></li>
               <li><Link href="/products?category=kansa">Pure Kansa (Bronze)</Link></li>
               <li><Link href="/about#care">Metal Care Guide</Link></li>
-              <li><Link href="/about# UNESCO">Heritage Preservation</Link></li>
+              <li><Link href="/about">Heritage Preservation</Link></li>
             </ul>
           </div>
 
@@ -48,7 +47,7 @@ export default function Footer() {
             <div className="footer-contact-block">
               <p className="footer-address">
                 Kansaara Craft Center<br />
-                Artisan Hub, Phase 1, Panchkula,<br />
+                Phase 1, Panchkula,<br />
                 Haryana - 134113, India
               </p>
               <a href="mailto:info@kansaara.com" className="footer-contact-link">

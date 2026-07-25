@@ -6,7 +6,6 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-// Generate static params for all products (SSG support)
 export async function generateStaticParams() {
   return products.map((product) => ({
     id: product.id,
@@ -20,101 +19,85 @@ export default async function ProductDetailPage({ params }: PageProps) {
   if (!product) {
     return (
       <div className="container" style={{ padding: '120px 0', textAlign: 'center' }}>
-        <h2 className="serif" style={{ marginBottom: '24px' }}>Product Not Found</h2>
+        <h2 className="serif" style={{ marginBottom: '24px' }}>Piece Not Found</h2>
         <p style={{ color: 'var(--silver)', marginBottom: '32px' }}>
-          The product you are looking for does not exist or has been discontinued.
+          The piece you are looking for does not exist or has been removed from the collection.
         </p>
         <Link href="/products" className="btn">
-          Back to Shop
+          Back to Collection
         </Link>
       </div>
     );
   }
 
-  // Pre-filled WhatsApp message for inquiry/order
   const whatsappMessage = encodeURIComponent(
-    `Hi Kansaara team, I am interested in purchasing the ${product.name} (Price: ₹${product.price}). Please share the shipping details and availability.`
+    `Hi Kansaara team, I am interested in the ${product.name}. Please share availability and details.`
   );
   const whatsappUrl = `https://wa.me/919876543210?text=${whatsappMessage}`;
 
+  const related = products
+    .filter((p) => p.id !== product.id && p.category === product.category)
+    .slice(0, 4);
+
   return (
     <div>
-      {/* Product Hero Details */}
-      <section className="section" style={{ paddingTop: '120px' }}>
+      <section className="section product-detail">
         <div className="container">
-          <div className="crumb" style={{ marginBottom: '32px', fontSize: '11px', fontFamily: 'var(--f-caps)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--silver)' }}>
-            <Link href="/" style={{ color: 'var(--silver)' }}>Home</Link> /{' '}
-            <Link href="/products" style={{ color: 'var(--silver)' }}>Shop</Link> /{' '}
-            <span style={{ color: 'var(--brand-gold)' }}>{product.name}</span>
+          <div className="crumb product-crumb">
+            <Link href="/">Home</Link>
+            <span className="crumb-sep">/</span>
+            <Link href="/products">Collection</Link>
+            <span className="crumb-sep">/</span>
+            <span className="crumb-current">{product.name}</span>
           </div>
 
-          <div className="grid-2 reveal">
-            {/* Product Image */}
+          <div className="grid-2 reveal product-hero-grid">
             <div
-              className="placeholder"
+              className="placeholder product-hero-img"
               style={{
-                aspectRatio: '4/5',
                 backgroundImage: `url("${product.image}")`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                minHeight: '480px',
-                border: '1px solid var(--line)',
               }}
             />
 
-            {/* Product Details info */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <div className="product-info">
               <div>
-                <span className="eyebrow" style={{ color: 'var(--brand-gold)', display: 'block', marginBottom: '8px' }}>
+                <span className="eyebrow product-eyebrow">
                   {product.category.toUpperCase()} COLLECTION
+                  {product.isBestSeller ? ' ✦ SIGNATURE' : ''}
                 </span>
-                <h1 className="serif" style={{ fontSize: 'clamp(32px, 3.5vw, 48px)', lineHeight: '1.1', color: 'var(--ink)' }}>
-                  {product.name}
-                </h1>
-                <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginTop: '12px' }}>
-                  <span className="mono" style={{ color: 'var(--silver)' }}>★ {product.rating}</span>
-                  <span style={{ width: '1px', height: '12px', background: 'var(--line)' }} />
-                  <span className="mono" style={{ color: 'var(--silver)' }}>{product.reviewsCount} customer reviews</span>
+                <h1 className="product-title">{product.name}</h1>
+                <div className="product-rating">
+                  <span className="mono">★ {product.rating}</span>
+                  <span className="product-rating-divider" />
+                  <span className="mono">{product.reviewsCount} reviews</span>
                 </div>
               </div>
 
-              <div style={{ fontSize: '28px', color: 'var(--brand-gold)', fontFamily: 'var(--f-display)' }}>
-                ₹{product.price.toLocaleString('en-IN')}
-                <span style={{ fontSize: '12px', color: 'var(--silver)', fontFamily: 'var(--f-body)', marginLeft: '12px', verticalAlign: 'middle' }}>
-                  (Inclusive of all taxes)
-                </span>
-              </div>
+              <p className="lede product-desc">{product.description}</p>
 
-              <p className="lede" style={{ fontSize: '16px', color: 'var(--ink-2)' }}>
-                {product.description}
-              </p>
-
-              {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '12px' }}>
+              <div className="product-actions">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
-                  Buy on WhatsApp <span className="arrow">→</span>
+                  Inquire on WhatsApp <span className="arrow">→</span>
                 </a>
-                <Link href="/contact?inquiry=bespoke" className="btn btn-ghost">
-                  Inquire Corporate Gifting
+                <Link href="/contact" className="btn btn-ghost">
+                  Bespoke & Gifting
                 </Link>
               </div>
 
-              {/* Specifications List using the .offices / list format */}
-              <div style={{ marginTop: '24px', borderTop: '1px solid var(--line)', paddingTop: '24px' }}>
-                <h4 style={{ color: 'var(--brand-gold)', fontFamily: 'var(--f-caps)', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '16px' }}>
-                  Specifications
-                </h4>
-                <ul className="offices" style={{ display: 'grid', gap: '0' }}>
+              <div className="product-specs">
+                <h4 className="product-specs-title">Specifications</h4>
+                <ul className="offices">
                   {Object.entries(product.specifications).map(([key, value]) => (
-                    <li key={key} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--line-soft)', fontSize: '14px' }}>
-                      <span style={{ color: 'var(--silver)' }}>{key}</span>
-                      <span style={{ color: 'var(--ink-2)', fontWeight: '600' }}>{value}</span>
+                    <li key={key}>
+                      <span>{key}</span>
+                      <span className="spec-value">{value}</span>
                     </li>
                   ))}
                 </ul>
@@ -124,88 +107,84 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Benefits and Care Details */}
-      <section className="section" style={{ background: 'var(--paper-2)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+      <section className="section section--alt">
         <div className="container">
           <div className="grid-2 reveal">
-            {/* Ayurvedic Benefits */}
             <div>
-              <h3 className="eyebrow" style={{ color: 'var(--brand-gold)', marginBottom: '16px' }}>Ayurvedic Benefits</h3>
-              <h2 className="serif" style={{ fontSize: '32px', marginBottom: '24px' }}>Why Choose <em>{product.category}</em>?</h2>
-              <ul style={{ display: 'grid', gap: '16px' }}>
+              <h3 className="eyebrow" style={{ color: 'var(--brand-gold)', marginBottom: '16px' }}>
+                Ayurvedic Benefits
+              </h3>
+              <h2 className="serif benefit-heading">
+                Why Choose <em>{product.category}</em>?
+              </h2>
+              <ul className="benefit-list">
                 {product.benefits.map((benefit, idx) => (
-                  <li key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', color: 'var(--ink-2)', fontSize: '15px' }}>
-                    <span style={{ color: 'var(--brand-gold)', fontWeight: 'bold' }}>✦</span>
+                  <li key={idx}>
+                    <span className="benefit-mark">✦</span>
                     <span>{benefit}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Metal Care Guide */}
-            <div className="card">
-              <h3 className="eyebrow" style={{ color: 'var(--brand-gold)', marginBottom: '16px' }}>Care & Maintenance</h3>
-              <h2 className="serif" style={{ fontSize: '32px', marginBottom: '24px' }}>Preserving the <em>Lustre</em></h2>
-              <p style={{ color: 'var(--silver)', fontSize: '14px', marginBottom: '20px' }}>
-                Artisan metalware requires gentle cleaning to prevent damage and keep its properties intact. 
-                Follow these simple steps:
+            <div className="card care-card">
+              <h3 className="eyebrow" style={{ color: 'var(--brand-gold)', marginBottom: '16px' }}>
+                Care & Maintenance
+              </h3>
+              <h2 className="serif benefit-heading">
+                Preserving the <em>Lustre</em>
+              </h2>
+              <p className="care-intro">
+                Fine metalware rewards gentle care. Follow these simple steps to keep
+                its properties and finish intact for generations.
               </p>
-              <ul style={{ display: 'grid', gap: '12px', listStyleType: 'decimal', paddingLeft: '20px', color: 'var(--ink-2)', fontSize: '14px' }}>
+              <ol className="care-list">
                 {product.careInstructions.map((instruction, idx) => (
                   <li key={idx}>{instruction}</li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Suggested Products */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head reveal">
-            <span className="section-num">[ OTHER UTENSILS ]</span>
-            <h2>Complete the <em>Collection</em></h2>
-          </div>
+      {related.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head reveal">
+              <span className="section-num">[ CONTINUE EXPLORING ]</span>
+              <h2>More from this <em>Collection</em></h2>
+            </div>
 
-          <div className="grid-4 reveal-stagger">
-            {products
-              .filter((p) => p.id !== product.id && p.category === product.category)
-              .slice(0, 4)
-              .map((suggested) => (
-                <div key={suggested.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
+            <div className={`related-grid reveal-stagger related-grid--${Math.min(related.length, 4)}`}>
+              {related.map((suggested) => (
+                <article key={suggested.id} className="related-card">
                   <Link
                     href={`/products/${suggested.id}`}
-                    className="placeholder"
+                    className="placeholder related-img"
                     style={{
-                      aspectRatio: '1/1',
                       backgroundImage: `url("${suggested.image}")`,
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
-                      height: '180px',
                     }}
                   />
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1' }}>
-                    <span className="mono" style={{ color: 'var(--brand-gold)', fontSize: '9px' }}>
+                  <div className="related-body">
+                    <span className="mono related-cat">
                       {suggested.category.toUpperCase()}
                     </span>
-                    <h3 style={{ fontSize: '16px' }}>
+                    <h3>
                       <Link href={`/products/${suggested.id}`}>{suggested.name}</Link>
                     </h3>
-                    <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px' }}>
-                      <span className="mono" style={{ color: 'var(--ink-2)' }}>
-                        ₹{suggested.price.toLocaleString('en-IN')}
-                      </span>
-                      <Link href={`/products/${suggested.id}`} className="btn btn-ghost" style={{ padding: '6px 12px', fontSize: '10px' }}>
-                        View
-                      </Link>
-                    </div>
+                    <Link href={`/products/${suggested.id}`} className="case-link">
+                      Discover <span className="arrow">→</span>
+                    </Link>
                   </div>
-                </div>
+                </article>
               ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

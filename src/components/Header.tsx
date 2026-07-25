@@ -33,8 +33,7 @@ export default function Header() {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Products', path: '/products' },
-    { name: 'Artisans', path: '/team' },
+    { name: 'Collection', path: '/products' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -60,7 +59,7 @@ export default function Header() {
           </div>
 
           <Link href="/products" className="nav-cta">
-            Shop Collection
+            Explore Collection
           </Link>
 
           <button
@@ -109,7 +108,7 @@ export default function Header() {
 
           <div className="mobile-menu-foot">
             <Link href="/products" className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }}>
-              Shop Collection
+              Explore Collection
             </Link>
           </div>
         </div>
