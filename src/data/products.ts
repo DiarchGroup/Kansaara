@@ -2,7 +2,6 @@ export interface Product {
   id: string;
   name: string;
   category: 'brass' | 'copper' | 'kansa';
-  price: number;
   rating: number;
   reviewsCount: number;
   tagline: string;
@@ -19,7 +18,6 @@ export const products: Product[] = [
     id: "brass-kadhai",
     name: "Hand-Hammered Brass Kadhai with Glass Lid",
     category: "brass",
-    price: 3850,
     rating: 4.9,
     reviewsCount: 142,
     tagline: "Tin-lined traditional cooking pan for preserving nutrient value.",
@@ -50,7 +48,6 @@ export const products: Product[] = [
     id: "copper-dispenser",
     name: "Hammered Copper Water Dispenser with Stand",
     category: "copper",
-    price: 5400,
     rating: 4.8,
     reviewsCount: 98,
     tagline: "Ayurvedic water storage tank with high-grade brass faucet.",
@@ -81,7 +78,6 @@ export const products: Product[] = [
     id: "kansa-thali-set",
     name: "Royal Kansa Dinnerware Set (6 Pieces)",
     category: "kansa",
-    price: 7800,
     rating: 4.9,
     reviewsCount: 164,
     tagline: "Traditional bell metal dining set for wellness and luxury.",
@@ -111,7 +107,6 @@ export const products: Product[] = [
     id: "brass-patila",
     name: "Artisan Brass Patila (Tin Lined)",
     category: "brass",
-    price: 4200,
     rating: 4.7,
     reviewsCount: 76,
     tagline: "Kalai-lined round pot for boiling milk and brewing chai.",
@@ -140,7 +135,6 @@ export const products: Product[] = [
     id: "copper-sleek-bottle",
     name: "Sleek Hammered Copper Hydration Bottle",
     category: "copper",
-    price: 1350,
     rating: 4.8,
     reviewsCount: 220,
     tagline: "Eco-friendly, leakproof water bottle with hand-hammered surface.",
@@ -169,7 +163,6 @@ export const products: Product[] = [
     id: "kansa-serving-bowls",
     name: "Hand-Beaten Kansa Serving Bowls (Set of 2)",
     category: "kansa",
-    price: 3100,
     rating: 4.9,
     reviewsCount: 54,
     tagline: "Stunning bronze bowls for curries, desserts, and salads.",

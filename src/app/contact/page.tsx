@@ -3,6 +3,22 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
+function ContactIcon({ type }: { type: 'mail' | 'phone' | 'pin' | 'clock' | 'arrow' }) {
+  const paths = {
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z" />,
+    pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+  };
+
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[type]}
+    </svg>
+  );
+}
+
 function ContactForm() {
   const searchParams = useSearchParams();
   const defaultSubject = searchParams.get('inquiry') || 'general';
@@ -150,100 +166,44 @@ export default function ContactPage() {
             </div>
 
             {/* Right Column: Contact Details Sidebar */}
-            <div className="contact-side">
-              <h3 className="serif" style={{ fontSize: '24px', color: 'var(--brand-gold)' }}>
-                Direct Connection
-              </h3>
-
-              <div className="contact-block">
-                <span className="eyebrow" style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}>
-                  CALL CUSTOMER SUPPORT
-                </span>
-                <a href="tel:+919876543210" style={{ fontSize: '18px', fontWeight: 'bold' }}>
-                  +91 98765 43210
-                </a>
-                <p style={{ color: 'var(--silver)', fontSize: '13px', margin: '4px 0 0' }}>
-                  Available Mon-Sat: 10:00 AM - 6:00 PM IST
-                </p>
+            <aside className="lux-contact-info">
+              <div>
+                <span className="lux-contact-info-number">01</span>
+                <p className="lux-kicker">Connect with us</p>
+                <a href="mailto:info@grihabandhu.com"><ContactIcon type="mail" /> <span>info@grihabandhu.com</span></a>
+                <a href="tel:+919031845736"><ContactIcon type="phone" /> <span>+91 90318 45736</span></a>
               </div>
-
-              <div className="contact-block">
-                <span className="eyebrow" style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}>
-                  EMAIL INQUIRIES
-                </span>
-                <a href="mailto:info@kansaara.com" style={{ fontSize: '18px', fontWeight: 'bold' }}>
-                  info@kansaara.com
-                </a>
+              <div>
+                <span className="lux-contact-info-number">02</span>
+                <p className="lux-kicker">Visit our studio</p>
+                <p><ContactIcon type="pin" /> <span>Basant Vihar Colony,<br />Anandpuri, Patna</span></p>
+                <p><ContactIcon type="clock" /> <span>Mon–Sat · 9:00 AM–6:00 PM</span></p>
               </div>
-
-              <div className="contact-block">
-                <span className="eyebrow" style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}>
-                  OUR WORKSHOPS & OUTLETS
-                </span>
-                <ul className="offices" style={{ display: 'grid', gap: '0' }}>
-                  <li>
-                    <span>Panchkula Studio</span>
-                    <span style={{ color: 'var(--silver)', fontSize: '13px' }}>Phase 1, Haryana</span>
-                  </li>
-                  <li>
-                    <span>New Delhi Gallery</span>
-                    <span style={{ color: 'var(--silver)', fontSize: '13px' }}>Lodhi Colony</span>
-                  </li>
-                  <li>
-                    <span>Artisan Workshop</span>
-                    <span style={{ color: 'var(--silver)', fontSize: '13px' }}>Jandiala Guru, Punjab</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="contact-block">
-                <span className="eyebrow" style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}>
-                  SOCIAL GUILDS
-                </span>
-                <div className="contact-social">
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-                  <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer">WhatsApp</a>
-                  <a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* Map View Section */}
-      <section className="section" style={{ background: 'var(--paper-3)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+      {/* Studio Contact Section */}
+      <section className="lux-contact-section">
         <div className="container">
-          <div className="section-head reveal">
-            <span className="section-num">[ CRAFT REGION ]</span>
-            <h2>Our Historical <em>Locations</em></h2>
-          </div>
-
-          {/* Styled Map Box */}
-          <div className="contact-map placeholder dark reveal" style={{ display: 'flex', flexDirection: 'column', gap: '20px', padding: '48px', textTransform: 'none', fontFamily: 'var(--f-body)', color: 'var(--ink-2)', textAlign: 'center', background: 'radial-gradient(circle at center, #102040 0%, #060E1C 100%)' }}>
-            <span className="mono" style={{ color: 'var(--brand-gold)', fontSize: '14px', letterSpacing: '0.15em' }}>
-              ✦ ARTISAN GUILD LOCATIONS ✦
-            </span>
-            <h3 className="serif" style={{ fontSize: '32px', color: 'var(--ink)' }}>
-              Punjab Thathera Art Legacy
-            </h3>
-            <p style={{ maxWidth: '60ch', fontSize: '15px', color: 'var(--silver)', margin: '0 auto', lineHeight: '1.6' }}>
-              Our workshops are centered in Jandiala Guru, Amritsar district, Punjab, India. 
-              The metal craft of the Thatheras of Jandiala Guru constitutes a unique traditional technique 
-              of manufacturing brass and copper vessels, recognized on UNESCO&apos;s Intangible Heritage list.
-            </p>
-            <div style={{ display: 'flex', gap: '24px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '16px' }}>
-              <div style={{ border: '1px solid var(--line)', padding: '12px 24px', background: 'rgba(6, 14, 28, 0.5)' }}>
-                <span className="mono" style={{ color: 'var(--brand-gold)', fontSize: '11px', display: 'block' }}>LATITUDE</span>
-                <span style={{ fontSize: '14px', fontWeight: 'bold' }}>31.5647° N</span>
-              </div>
-              <div style={{ border: '1px solid var(--line)', padding: '12px 24px', background: 'rgba(6, 14, 28, 0.5)' }}>
-                <span className="mono" style={{ color: 'var(--brand-gold)', fontSize: '11px', display: 'block' }}>LONGITUDE</span>
-                <span style={{ fontSize: '14px', fontWeight: 'bold' }}>75.0270° E</span>
-              </div>
+          <div className="lux-studio-card reveal">
+            <div className="lux-studio-copy">
+              <p className="lux-kicker">Our studio</p>
+              <h2>A place for plans,<br /><em>possibilities and people.</em></h2>
+              <p>Meet our architects and project specialists, share your site and vision, and leave with a clear picture of what comes next.</p>
+              <a href="https://maps.google.com/?q=Basant+Vihar+Colony+Anandpuri+Patna" target="_blank" rel="noreferrer">
+                Get directions <ContactIcon type="arrow" />
+              </a>
             </div>
-            <div style={{ color: 'var(--brand-gold)', marginTop: '24px', fontSize: '14px', fontWeight: 'bold' }}>
-              📍 10+ active furnaces working in Amritsar district, Punjab
+            <div className="lux-studio-map">
+              <iframe
+                title="GrihaBandhu studio location in Anandpuri, Patna"
+                src="https://maps.google.com/maps?q=Basant%20Vihar%20Colony%2C%20Anandpuri%2C%20Patna%2C%20Bihar&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <span>Patna · Bihar</span>
             </div>
           </div>
         </div>
