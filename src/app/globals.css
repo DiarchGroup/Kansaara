@@ -181,14 +181,7 @@ h1, h2, h3, h4 {
   color: var(--ink);
 }
 .nav-brand .mark {
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  background: var(--ink-black); color: var(--ivory);
-  display: grid; place-items: center;
-  font-family: var(--f-display);
-  font-size: 13px;
-  font-style: italic;
-  font-weight: 700;
+  width: 30px; height: 30px; object-fit: contain;
 }
 .nav-links { display: flex; gap: 28px; align-items: center; justify-content: center; }
 .nav-links a {

@@ -42,7 +42,7 @@ export default function Header() {
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-inner">
           <Link href="/" className="nav-brand">
-            <span className="mark">K</span>
+            <img src="/logo.png" alt="" className="mark" />
             <span>KANSAARA</span>
           </Link>
 
@@ -92,7 +92,7 @@ export default function Header() {
         <div className="mobile-menu-inner">
           <div className="mobile-menu-top">
             <Link href="/" className="nav-brand">
-              <span className="mark">K</span>
+              <img src="/logo.png" alt="" className="mark" />
               <span>KANSAARA</span>
             </Link>
             <button
